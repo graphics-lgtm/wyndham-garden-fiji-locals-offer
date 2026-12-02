@@ -50,7 +50,7 @@ firebase deploy --only functions,hosting
 
 ## GitHub Pages
 
-The repository includes `.github/workflows/pages.yml`. Create a GitHub repository, push the `main` branch, then in the repository open **Settings > Pages** and set the build source to **GitHub Actions**. Each push to `main` will publish the landing page and its assets; the deployment URL appears in the workflow run.
+The repository includes `.github/workflows/pages.yml`, which enables Pages with the workflow's repository permissions. Push the `main` branch and each push will publish the landing page and its assets; the deployment URL appears in the workflow run.
 
 GitHub Pages publishes only the static page. It does not deploy the Cloud Function, send enquiry emails, or generate PDF attachments. Those features remain unavailable until the Firebase function, App Check key, and Resend secrets are configured and deployed.
 
