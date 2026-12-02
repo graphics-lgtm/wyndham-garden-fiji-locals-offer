@@ -1,0 +1,12 @@
+# Firebase local state
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Cloud Functions dependencies and local environment
+functions/node_modules/
+functions/.env
+functions/.env.*
+
+# Local credentials
+service-account*.json
