@@ -1084,6 +1084,40 @@
       text-decoration: underline;
     }
 
+    .site-footer {
+      border-top: 4px solid #54b948;
+      background: #54585a;
+      color: #fff;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px 28px;
+      padding-block: 24px;
+    }
+
+    .footer-name {
+      margin: 0;
+      font-family: "Gotham", "Meta Pro", sans-serif;
+      font-size: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     @media (max-width: 760px) {
       .booking-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1225,6 +1259,17 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-inner">
+      <p class="footer-name">Wyndham Garden Wailoaloa Beach Fiji</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="tel:+6796728888">+679 672 8888</a>
+        <a href="mailto:reservations@wyndhamgardenwailoaloafiji.com">Email reservations</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     const bookingFrame = document.querySelector("#booking-frame");
