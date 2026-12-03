@@ -1036,7 +1036,8 @@
       border: 0;
     }
 
-    .booking-frame[hidden] {
+    .booking-frame[hidden],
+    .booking-direct[hidden] {
       display: none;
     }
 
@@ -1199,6 +1200,7 @@
         <h2 class="booking-title" id="booking-title">Book Your Stay</h2>
         <div class="booking-grid">
           <div class="booking-panel">
+            <p id="booking-status" role="status" hidden>Loading booking form…</p>
             <iframe class="booking-frame" id="booking-frame" title="Booking enquiry and residency ID upload" hidden></iframe>
             <a class="booking-direct" id="booking-direct" href="https://script.google.com/macros/s/AKfycbz8x7IEGXsp0Nv0MQq3FKo61Klt-AWmXxxpqgnX905WEb7K2LEc3lM0ggvDpdRNSMLQ/exec" target="_blank" rel="noopener">Open booking form in a separate tab</a>
           </div>
@@ -1226,7 +1228,15 @@
 
   <script>
     const bookingFrame = document.querySelector("#booking-frame");
-    const bookingUrl = new URL(document.querySelector("#booking-direct").href);
+    const bookingStatus = document.querySelector("#booking-status");
+    const bookingDirect = document.querySelector("#booking-direct");
+    const bookingUrl = new URL(bookingDirect.href);
+    bookingStatus.hidden = false;
+    bookingDirect.hidden = true;
+    const bookingLoadTimer = window.setTimeout(() => {
+      bookingStatus.textContent = "The booking form is taking longer than expected to load.";
+      bookingDirect.hidden = false;
+    }, 12000);
 
     function isBookingFrame(source) {
       for (let frame = source; frame && frame !== window; frame = frame.parent) {
@@ -1245,6 +1255,9 @@
       }
       if (event.data?.type === "wyndham-booking-height" && Number.isFinite(event.data.height)) {
         bookingFrame.style.height = Math.min(Math.max(event.data.height + 4, 420), 1600) + "px";
+        window.clearTimeout(bookingLoadTimer);
+        bookingStatus.hidden = true;
+        bookingDirect.hidden = true;
       }
     });
 
