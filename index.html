@@ -334,81 +334,6 @@
       align-items: start;
     }
 
-    .booking-form {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 20px;
-      margin-top: 28px;
-    }
-
-    .field {
-      display: grid;
-      gap: 6px;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid rgba(84, 88, 90, 0.45);
-      border-radius: 3px;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-      font-weight: 400;
-    }
-
-    .field textarea {
-      min-height: 106px;
-      resize: vertical;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--green);
-      outline: 2px solid var(--green);
-      outline-offset: 1px;
-    }
-
-    .field-full,
-    .resident-check,
-    .form-note,
-    .booking-form .button {
-      grid-column: 1 / -1;
-    }
-
-    .resident-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    .resident-check input {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 auto;
-      margin: 2px 0 0;
-      accent-color: var(--green);
-    }
-
-    .booking-form .button {
-      justify-self: start;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 700;
-    }
-
-    .form-note {
-      margin: -4px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
     .contact {
       padding-top: 4px;
     }
@@ -511,22 +436,6 @@
       .benefit-list li + li {
         border-top: 1px solid var(--rule);
         border-left: 0;
-      }
-
-      .booking-form {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .field-full,
-      .resident-check,
-      .form-note,
-      .booking-form .button {
-        grid-column: auto;
-      }
-
-      .booking-form .button {
-        width: 100%;
       }
 
     }
@@ -723,23 +632,6 @@
       background: #fff;
     }
 
-    .field,
-    .resident-check {
-      color: var(--ink);
-    }
-
-    .field input,
-    .field textarea {
-      border-color: rgba(84, 88, 90, 0.45);
-      color: var(--ink);
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--green);
-      outline-color: var(--green);
-    }
-
     .contact h3 {
       color: var(--green);
       font-family: "Gotham", "Meta Pro", sans-serif;
@@ -828,12 +720,6 @@
       }
 
       .booking-grid > * {
-        min-width: 0;
-      }
-
-      .booking-form,
-      .field input,
-      .field textarea {
         min-width: 0;
       }
     }
@@ -1130,7 +1016,7 @@
       gap: 32px;
     }
 
-    .form-panel {
+    .booking-panel {
       min-width: 0;
       padding: 22px;
       border: 1px solid rgba(84, 88, 90, 0.08);
@@ -1139,73 +1025,8 @@
       box-shadow: 0 8px 24px rgba(84, 88, 90, 0.08);
     }
 
-    .booking-form {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px 12px;
+    .booking-panel p {
       margin: 0;
-    }
-
-    .booking-form .resident-check,
-    .booking-form .form-note,
-    .booking-form .button,
-    .booking-form .field-full {
-      grid-column: 1 / -1;
-    }
-
-    .booking-form .field:first-child {
-      grid-column: 1 / -1;
-    }
-
-    .field {
-      gap: 4px;
-      font-family: "Meta Pro", sans-serif;
-      font-size: 12px;
-      font-weight: 400;
-    }
-
-    .field input,
-    .field textarea {
-      min-height: 36px;
-      padding: 7px 9px;
-      border-radius: 4px;
-      font-size: 13px;
-    }
-
-    .field textarea {
-      min-height: 68px;
-    }
-
-    .resident-check {
-      gap: 8px;
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .form-note {
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .booking-form .button {
-      width: 100%;
-      min-height: 42px;
-      justify-self: stretch;
-      font-size: 13px;
-    }
-
-    .submission-status:empty {
-      display: none;
-    }
-
-    .submission-status[data-state="success"] {
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .booking-form .button:disabled {
-      cursor: wait;
-      opacity: 0.65;
     }
 
     .contact {
@@ -1249,7 +1070,7 @@
         gap: 22px;
       }
 
-      .form-panel {
+      .booking-panel {
         padding: 18px;
       }
 
@@ -1258,74 +1079,6 @@
       }
     }
 
-    .residency-verification {
-      grid-column: 1 / -1;
-      min-width: 0;
-      margin: 0;
-      padding: 14px;
-      border: 1px solid rgba(84, 88, 90, 0.2);
-      border-radius: 6px;
-      background: rgba(84, 88, 90, 0.035);
-    }
-
-    .residency-verification legend {
-      padding: 0 4px;
-      color: var(--green);
-      font-family: "Gotham", "Meta Pro", sans-serif;
-      font-size: 14px;
-    }
-
-    .residency-verification > p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .residency-verification .field + .field {
-      margin-top: 8px;
-    }
-
-    .residency-verification select {
-      width: 100%;
-      min-height: 36px;
-      padding: 7px 9px;
-      border: 1px solid rgba(84, 88, 90, 0.45);
-      border-radius: 4px;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-    }
-
-    .residency-verification input[type="file"] {
-      min-height: 40px;
-      padding: 6px;
-      background: #fff;
-      font-size: 12px;
-    }
-
-    .residency-ack {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-top: 8px;
-      color: var(--ink);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .residency-ack input {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-      margin: 1px 0 0;
-      accent-color: var(--green);
-    }
-
-    .upload-status {
-      color: #a52222 !important;
-      font-weight: 700;
-    }
   </style>
 </head>
 <body>
@@ -1426,201 +1179,30 @@
       <div class="section-inner">
         <h2 class="booking-title" id="booking-title">Book Your Stay</h2>
         <div class="booking-grid">
-          <div class="form-panel">
-            <form class="booking-form" id="booking-form">
-            <label class="field">
-              Full name
-              <input name="name" autocomplete="name" required>
-            </label>
-            <label class="field">
-              Check-in
-              <input name="checkin" type="date" required>
-            </label>
-            <label class="field">
-              Check-out
-              <input name="checkout" type="date" required>
-            </label>
-            <label class="field">
-              Adults (13+)
-              <input name="adults" type="number" min="1" value="2" required>
-            </label>
-            <label class="field">
-              Children (2-12)
-              <input name="children" type="number" min="0" value="0" required>
-            </label>
-            <label class="field">
-              Email
-              <input name="email" type="email" autocomplete="email" required>
-            </label>
-            <label class="field">
-              Phone
-              <input name="phone" type="tel" autocomplete="tel" required>
-            </label>
-            <label class="field field-full">
-              Message (optional)
-              <textarea name="message" rows="4"></textarea>
-            </label>
-            <label class="resident-check">
-              <input name="resident" type="checkbox" required>
-              <span>I confirm I am a Fiji resident and accept the offer terms.</span>
-            </label>
-            <fieldset class="residency-verification">
-              <legend>Fiji Residency Verification</legend>
-              <p>You may provide proof of Fiji residency or present your ID at check-in. Please cover unnecessary ID numbers and other details not needed to verify residency.</p>
-              <label class="field">
-                ID type
-                <select name="idType">
-                  <option value="">Select ID type</option>
-                  <option>Fiji passport</option>
-                  <option>Fiji driving licence</option>
-                  <option>TIN card</option>
-                  <option>Other Fiji ID</option>
-                </select>
-              </label>
-              <label class="field">
-                Upload local ID
-                <input name="residencyProof" type="file" accept=".jpg,.jpeg,.png,.pdf">
-              </label>
-              <p>JPG, PNG or PDF. Secure ID upload is not connected on this page. Selected files are not sent or stored; you may present your ID at check-in.</p>
-              <label class="residency-ack">
-                <input name="idUploadAcknowledged" type="checkbox" required>
-                <span>I understand this enquiry form does not securely upload ID documents.</span>
-              </label>
-              <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
-            </fieldset>
-            <p class="form-note">Once online enquiries are configured, your details will be emailed to all four recipients with a PDF copy attached.</p>
-            <p class="form-note submission-status" id="submission-status" role="status" aria-live="polite"></p>
-            <button class="button" type="submit">Send booking enquiry</button>
-            </form>
+          <div class="booking-panel">
+            <p id="booking-fallback">Call or email reservations to enquire about the Fiji locals offer.</p>
           </div>
 
-        <aside class="contact" aria-label="Reservations contacts">
-          <ul class="contact-list">
-            <li>
-              <span class="contact-label">Phone</span>
-              <a class="contact-link" href="tel:+6796728888">+679 672 8888</a>
-            </li>
-            <li>
-              <span class="contact-label">Alternate number</span>
-              <a class="contact-link" href="tel:+6799989992">+679 998 9992</a>
-            </li>
-            <li>
-              <span class="contact-label">Email</span>
-              <a class="contact-link" href="mailto:reservations@wyndhamgardenwailoaloafiji.com">reservations@wyndhamgardenwailoaloafiji.com</a>
-            </li>
-          </ul>
-        </aside>
+          <aside class="contact" aria-label="Reservations contacts">
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Phone</span>
+                <a class="contact-link" href="tel:+6796728888">+679 672 8888</a>
+              </li>
+              <li>
+                <span class="contact-label">Alternate number</span>
+                <a class="contact-link" href="tel:+6799989992">+679 998 9992</a>
+              </li>
+              <li>
+                <span class="contact-label">Email</span>
+                <a class="contact-link" href="mailto:reservations@wyndhamgardenwailoaloafiji.com">reservations@wyndhamgardenwailoaloafiji.com</a>
+              </li>
+            </ul>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
-    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
-    import { firebaseConfig, recaptchaEnterpriseSiteKey } from "./firebase-config.js";
-
-    const form = document.querySelector("#booking-form");
-    const checkin = form.elements.checkin;
-    const checkout = form.elements.checkout;
-    const residencyProof = form.elements.residencyProof;
-    const uploadStatus = form.querySelector("#upload-status");
-    const submissionStatus = form.querySelector("#submission-status");
-    const submitButton = form.querySelector("button[type=submit]");
-    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-
-    checkin.min = today;
-    checkout.min = today;
-    checkin.addEventListener("change", () => {
-      checkout.min = checkin.value || today;
-      if (checkout.value && checkout.value <= checkin.value) {
-        checkout.value = "";
-      }
-    });
-
-    residencyProof.addEventListener("change", () => {
-      uploadStatus.textContent = residencyProof.files.length
-        ? "Secure upload is not configured. This file will not be sent or stored; clear it to continue or present your ID at check-in."
-        : "";
-    });
-
-    const requiredConfig = [
-      firebaseConfig.apiKey,
-      firebaseConfig.authDomain,
-      firebaseConfig.projectId,
-      firebaseConfig.appId,
-      recaptchaEnterpriseSiteKey
-    ];
-    const isConfigured = requiredConfig.every(value => typeof value === "string" && value.trim());
-    let sendEnquiry = null;
-
-    if (isConfigured) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        initializeAppCheck(app, {
-          provider: new ReCaptchaEnterpriseProvider(recaptchaEnterpriseSiteKey),
-          isTokenAutoRefreshEnabled: true
-        });
-        sendEnquiry = httpsCallable(getFunctions(app, "us-central1"), "submitEnquiry");
-      } catch (error) {
-        console.error("Firebase initialization failed", error.code || error.name);
-      }
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      submissionStatus.textContent = "";
-      submissionStatus.dataset.state = "";
-      if (!form.reportValidity()) return;
-
-      if (residencyProof.files.length) {
-        uploadStatus.textContent = "This page cannot securely upload ID documents. Your file was not sent or stored. Clear the selected file to continue or present your ID at check-in.";
-        residencyProof.focus();
-        return;
-      }
-
-      if (!sendEnquiry) {
-        submissionStatus.dataset.state = "error";
-        submissionStatus.textContent = "Online enquiries are not configured yet. Please contact hotel reservations by phone.";
-        return;
-      }
-
-      const fields = new FormData(form);
-      const payload = {
-        name: fields.get("name"),
-        email: fields.get("email"),
-        phone: fields.get("phone"),
-        checkin: fields.get("checkin"),
-        checkout: fields.get("checkout"),
-        adults: Number(fields.get("adults")),
-        children: Number(fields.get("children")),
-        message: fields.get("message"),
-        idType: fields.get("idType"),
-        resident: fields.get("resident") === "on",
-        idUploadAcknowledged: fields.get("idUploadAcknowledged") === "on"
-      };
-
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending...";
-      submissionStatus.textContent = "Sending your enquiry...";
-
-      try {
-        await sendEnquiry(payload);
-        form.reset();
-        checkin.min = today;
-        checkout.min = today;
-        uploadStatus.textContent = "";
-        submissionStatus.dataset.state = "success";
-        submissionStatus.textContent = "Your enquiry was sent to the reservations team with a PDF copy attached.";
-      } catch (error) {
-        console.error("Enquiry submission failed", error.code || error.name);
-        submissionStatus.dataset.state = "error";
-        submissionStatus.textContent = "We could not send your enquiry. Please try again or contact the hotel by phone.";
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Send booking enquiry";
-      }
-    });
-  </script>
 </body>
 </html>
