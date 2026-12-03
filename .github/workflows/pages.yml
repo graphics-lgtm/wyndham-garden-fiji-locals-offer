@@ -31,27 +31,10 @@ jobs:
         with:
           enablement: true
       - name: Prepare static site
-        env:
-          BOOKING_WEB_APP_URL: ${{ vars.BOOKING_WEB_APP_URL }}
         run: |
           mkdir -p public
           cp index.html public/
           cp -R assets public/
-          node <<'NODE'
-          const fs = require("node:fs");
-          const url = process.env.BOOKING_WEB_APP_URL.trim();
-          if (url) {
-            if (!/^https:\/\/script\.google\.com\/(?:macros|a\/macros\/[A-Za-z0-9.-]+)\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) {
-              throw new Error("BOOKING_WEB_APP_URL must be a Google Apps Script web app URL ending in /exec.");
-            }
-            const page = "public/index.html";
-            const html = fs.readFileSync(page, "utf8");
-            const fallback = '<p id="booking-fallback">Call or email reservations to enquire about the Fiji locals offer.</p>';
-            if (!html.includes(fallback)) throw new Error("Expected the booking link placeholder in index.html.");
-            const link = '<a class="button" href="' + url + '">Open booking form</a>';
-            fs.writeFileSync(page, html.replace(fallback, link));
-          }
-          NODE
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
