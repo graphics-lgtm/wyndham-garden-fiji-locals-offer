@@ -1011,7 +1011,7 @@
     }
 
     .booking-grid {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.85fr);
       align-items: start;
       gap: 32px;
     }
@@ -1027,6 +1027,25 @@
 
     .booking-panel p {
       margin: 0 0 14px;
+    }
+
+    .booking-frame {
+      display: block;
+      width: 100%;
+      min-height: 420px;
+      border: 0;
+    }
+
+    .booking-frame[hidden] {
+      display: none;
+    }
+
+    .booking-direct {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration: underline;
     }
 
     .contact {
@@ -1064,7 +1083,7 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 760px) {
       .booking-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 22px;
@@ -1180,8 +1199,8 @@
         <h2 class="booking-title" id="booking-title">Book Your Stay</h2>
         <div class="booking-grid">
           <div class="booking-panel">
-            <p>Send a booking enquiry and optionally upload proof of Fiji residency.</p>
-            <a class="button" href="https://script.google.com/macros/s/AKfycbz8x7IEGXsp0Nv0MQq3FKo61Klt-AWmXxxpqgnX905WEb7K2LEc3lM0ggvDpdRNSMLQ/exec">Open booking form and ID upload</a>
+            <iframe class="booking-frame" id="booking-frame" title="Booking enquiry and residency ID upload" hidden></iframe>
+            <a class="booking-direct" id="booking-direct" href="https://script.google.com/macros/s/AKfycbz8x7IEGXsp0Nv0MQq3FKo61Klt-AWmXxxpqgnX905WEb7K2LEc3lM0ggvDpdRNSMLQ/exec" target="_blank" rel="noopener">Open booking form in a separate tab</a>
           </div>
 
           <aside class="contact" aria-label="Reservations contacts">
@@ -1205,5 +1224,32 @@
     </section>
   </main>
 
+  <script>
+    const bookingFrame = document.querySelector("#booking-frame");
+    const bookingUrl = new URL(document.querySelector("#booking-direct").href);
+
+    function isBookingFrame(source) {
+      for (let frame = source; frame && frame !== window; frame = frame.parent) {
+        if (frame === bookingFrame.contentWindow) return true;
+        if (frame.parent === frame) break;
+      }
+      return false;
+    }
+
+    window.addEventListener("message", event => {
+      const googleFrame = /^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/i.test(event.origin);
+      if (!googleFrame || !isBookingFrame(event.source)) return;
+      if (event.data?.type === "wyndham-booking-ready") {
+        bookingFrame.hidden = false;
+        event.source.postMessage("wyndham-booking-connect", event.origin);
+      }
+      if (event.data?.type === "wyndham-booking-height" && Number.isFinite(event.data.height)) {
+        bookingFrame.style.height = Math.min(Math.max(event.data.height + 4, 420), 1600) + "px";
+      }
+    });
+
+    bookingUrl.searchParams.set("embedded", "1");
+    bookingFrame.src = bookingUrl.href;
+  </script>
 </body>
 </html>
